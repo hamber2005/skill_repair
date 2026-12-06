@@ -11,3 +11,9 @@
 5. 等待 Pages 部署后，访问 `https://你的用户名.github.io/skill-repair-report/`（仓库名不同则替换末段）。
 
 网站是静态 HTML、CSS 和 JavaScript，无需构建命令。以后更新时，重新解压新版 ZIP 覆盖仓库中的同名网站文件，再提交并推送。
+
+## Related Work 文献导读
+
+文献导读位于 [`related-work/index.html`](related-work/index.html)，包含逐段中英对照、论文介绍、原文链接、83 张插图，以及方法的开源和迁移情况。
+
+公开地址：https://hamber2005.github.io/skill_repair/related-work/
