@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>典型案例机制分析与多方法对比</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --ink: #1f2328;
+  --muted: #57606a;
+  --line: #d8dee4;
+  --soft: #f6f8fa;
+  --blue: #0969da;
+  --blue-bg: #ddf4ff;
+  --green: #1a7f37;
+  --green-bg: #dafbe1;
+  --amber: #9a6700;
+  --amber-bg: #fff8c5;
+  --red: #cf222e;
+  --red-bg: #ffebe9;
+  --purple: #6639ba;
+  --purple-bg: #fbefff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--soft);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+article.doc {
+  max-width: 1000px;
+  margin: 28px auto 60px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 40px 48px;
+}
+h1 {
+  font-size: 28px;
+  margin: 0 0 10px;
+  line-height: 1.3;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+h2 {
+  font-size: 21px;
+  margin: 36px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #eaeef2;
+}
+h3 {
+  font-size: 16.5px;
+  margin: 20px 0 8px;
+  color: #24292f;
+}
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--soft);
+  padding: 2px 5px;
+  border-radius: 5px;
+  border: 1px solid #eaeef2;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 14px;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
+  font-weight: 600;
+}
+.callout {
+  border-left: 4px solid var(--blue);
+  background: #f4f8ff;
+  padding: 13px 16px;
+  border-radius: 0 8px 8px 0;
+  margin: 14px 0 18px;
+  font-size: 14.8px;
+}
+.callout.warn {
+  border-left-color: var(--amber);
+  background: #fffbeb;
+}
+.callout.danger {
+  border-left-color: var(--red);
+  background: #fff5f5;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.b-green { background: var(--green-bg); color: var(--green); }
+.b-amber { background: var(--amber-bg); color: var(--amber); }
+.b-blue { background: var(--blue-bg); color: var(--blue); }
+.b-red { background: var(--red-bg); color: var(--red); }
+.b-purple { background: var(--purple-bg); color: var(--purple); }
+.mech-tag {
+  display: inline-block;
+  font-size: 11.8px;
+  font-weight: 600;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 1px 7px;
+  border-radius: 5px;
+  margin-top: 4px;
+}
+.toc {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+.toc a { color: var(--blue); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+@media (max-width: 720px) {
+  article.doc { padding: 22px 18px; margin: 12px; }
+}
+</style>
+</head>
+<body><div class="research-home-link" style="max-width:1440px;margin:0 auto;padding:12px 20px;font:600 15px/1.5 system-ui,sans-serif"><a href="./index.html" style="color:#155f59;text-decoration:underline;text-underline-offset:3px">研究资料汇总</a></div>
+<article class="doc">
+  <h1>典型案例机制分析与多方法对比</h1>
+  <div class="meta">组会汇报配套页 · 结合<strong>方法自身机制（修改载体 × D 诊断 × E 演化 × V 把关）</strong>，用 3 道代表性任务拆解不同方法在实测中的因果差异</div>
+
+  <div class="toc">
+    <strong>本页三例速览（按机制递进顺序）：</strong>
+    <ol style="margin:6px 0 0">
+      <li><a href="#case1"><strong>案例一 · 基金持仓财报</strong>（<code>single-sec-financial-report-RI-001</code>）</a>——同题同模型三家全拿 2/2，为什么不同机制走出了“真修好 / 兜底 / 纯重跑”三条路？</li>
+      <li><a href="#case2"><strong>案例二 · 机场规划</strong>（<code>location-pddl-airport-planning</code>）</a>——17 步动作一字不差，为什么缺少外部验收闭环（V1）的 WML 会掉进“内存假自检”？</li>
+      <li><a href="#case3"><strong>案例三 · 回流焊温度曲线</strong>（<code>single-manufacturing-equipment-maintenance-RI-002</code>）</a>——三家都是 7/7，为什么门控退化到单题打分（V2）的 SkillOpt 会放行改错的规则？</li>
+    </ol>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:17%">典型案例</th>
+        <th style="width:23%">对比方法（同模型对照）</th>
+        <th style="width:28%">表面结果 vs 背后机制</th>
+        <th style="width:32%">方法机制如何直接决定结果</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>案例一：基金持仓财报</strong></td>
+        <td>SkillRevise vs MMG2Skill vs SkillHone（均 GPT-5.2）</td>
+        <td>三者都是 <strong>2/2 满分</strong>，但分属② 正确采用修改、③ 绕开修改仍成功、④ 原包重跑成功</td>
+        <td>SkillRevise“纯改说明”对准指引缺失；MMG2Skill“只补手册文本+只看终态分”放行了错路径；SkillHone“多轮重跑首个满分即停”把重跑波动算成收益。</td>
+      </tr>
+      <tr>
+        <td><strong>案例二：机场规划</strong></td>
+        <td>WML vs MMG2Skill（+ SkillOpt 对照）</td>
+        <td>17 步动作一字不差，WML <strong>1/2</strong>，MMG2Skill 与 SkillOpt <strong>2/2</strong></td>
+        <td>WML 在控制批退化为 V1 一次性静态诊断，缺少验收器回传导致自检停在内存层；SkillOpt 接通原验收器闭环，逼出了落盘文件回读校验。</td>
+      </tr>
+      <tr>
+        <td><strong>案例三：回流焊温度曲线</strong></td>
+        <td>SkillHone vs WML vs SkillOpt（均 GPT-5.2）</td>
+        <td>三者都是 <strong>7/7 满分</strong>，但 SkillOpt 把平局规则改错（多加“先比峰温”）</td>
+        <td>SkillOpt 在单点批从原论文 V3 跨题门控退化为 V2 单题打分，放行了过拟合错规则；SkillHone“说明+脚本双改”最稳；WML 纯改自然语言仍含糊。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="case1">案例一：基金持仓财报 —— 三家全拿 2/2，不同机制如何走出三条成功路径？</h2>
+  <p><strong>任务背景（<code>single-sec-financial-report-RI-001</code>）：</strong>题目环境里的 <code>/skills</code> 目录下早就配好了现成的财报计算脚本，脚本本身没毛病，真正缺的是<strong>“去哪找脚本、怎么传参数”的路径指引</strong>。让同一个执行模型 <strong>GPT-5.2</strong> 在三个方法下跑同一道题，最终全是 <strong>2/2 满分</strong>，但三家的机制撞上这道题后，结果截然不同：</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">方法与自身机制</th>
+        <th style="width:14%">归因类别</th>
+        <th style="width:32%">运行时具体发生了什么</th>
+        <th style="width:36%">机制因果拆解（为什么会这样）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <strong>SkillRevise</strong><br>
+          <span class="mech-tag">仅改说明 · D1 · E1 · V2</span>
+        </td>
+        <td><span class="badge b-green">② 正确采用修改</span></td>
+        <td>第一轮只在 <code>/root</code> 下找脚本，没找到，自己手算出了错误的 <strong>2,873</strong>。修订后，新说明写清了去 <code>/skills</code> 找脚本及传参方式；第二轮执行器照做算出正确的 <strong>2,451</strong>（原脚本一行未改）。</td>
+        <td><strong>“纯改说明”机制刚好打在靶心上：</strong>SkillRevise 专长是从失败轨迹抓缺失步骤并重写文字说明，同时要求保留已成功步骤。财报题缺的恰恰就是文字路径指引，因此机制与故障类型完全匹配，一击命中。</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>MMG2Skill</strong><br>
+          <span class="mech-tag">仅改说明 · D1 · E1 · V1→V2</span>
+        </td>
+        <td><span class="badge b-amber">③ 绕开修改仍成功</span></td>
+        <td>也改了说明，但写进去的<strong>相对路径</strong>依然打不通。日志里能清楚看到转折点：执行器先按补丁的相对路径找了一次（失败），随后自己转去 <code>/skills</code> 搜出<strong>绝对路径</strong>调用成功，拿到 2/2。</td>
+        <td><strong>“只补手册文本 + 只看终态分”放行了有瑕疵的补丁：</strong>MMG2Skill 像补操作手册一样顺手补自然语言步骤，不对路径做可执行校验，且控制批选版只看最终是否 2/2，直接把执行器自己兜底的功劳算给了改包。</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>SkillHone</strong><br>
+          <span class="mech-tag">说明+脚本 · D1 · E3 · V2</span>
+        </td>
+        <td><span class="badge b-blue">④ 原包重跑成功</span></td>
+        <td>两轮用的是<strong>完全相同的原包</strong>（一字未改）。第一轮执行器只实际执行了 2 条终端命令，在回复里写了下一步命令却没跑、也没交卷（0/2）；第二轮找到并读了 4 个辅助脚本，算出 2,451、写入并回读（2/2）。</td>
+        <td><strong>暴露了“多轮试错 + 首个满分即停”的统计盲区：</strong>SkillHone 在控制批里重跑原题拿到首个满分就停，选版机制看到 <code>0/2 → 2/2</code> 立刻结案，把执行器自身的随机波动误算成了多轮迭代收益。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>机制结论：</strong>哪怕同一道题、同一个模型、三家全拿 2/2，甚至最后都调用了正确脚本，也必须把<strong>补丁改了什么</strong>和<strong>执行器每一步怎么做</strong>对齐，才能分清是<strong>机制对症下药（SkillRevise）</strong>、<strong>文本补丁没校验靠执行器兜底（MMG2Skill）</strong>，还是<strong>多轮即停机制混入了重跑红利（SkillHone）</strong>。
+  </div>
+
+  <h2 id="case2">案例二：机场规划 —— 17 步动作一字不差，为什么 WML 掉进了“内存假自检”？</h2>
+  <p><strong>任务背景（<code>location-pddl-airport-planning</code>）：</strong>要求输出两份 PDDL 机场调度计划，最后交给官方规划器读入验收。把 WML 和 MMG2Skill 交出来的调度计划逐行对齐，<strong>17 步动作连参数和顺序都一字不差</strong>，但正式验收时 WML 只过 <strong>1/2</strong>，MMG2Skill 和 SkillOpt 过 <strong>2/2</strong>。差别就出在<strong>方法有没有把外部正式验收器接进自检闭环</strong>：</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%">方法与自身机制</th>
+        <th style="width:12%">正式成绩</th>
+        <th style="width:32%">保存与自检阶段的具体行为</th>
+        <th style="width:36%">机制因果拆解（为什么会这样）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <strong>WML</strong><br>
+          <span class="mech-tag">仅改说明 · 控制批退化为 V1 一次冻结</span>
+        </td>
+        <td><span class="badge b-red">1/2</span></td>
+        <td>用 <code>SequentialPlanValidator</code> 在<strong>内存里</strong>验证过计划对象（逻辑全对），也跑了 <code>cat</code> 看了一眼文本；但写文件时把其中一份动作存成了 <code>move(参数)</code> 这种打印格式，官方规划器根本读不进去。</td>
+        <td><strong>缺少外部验收器回传（V1）导致“内存假自检”：</strong>WML 在位置提示控制批里做完一次静态诊断就冻结补丁，没有把正式验收报错回传给修复器。它只提醒模型检查“计划逻辑对不对”，压根没意识到“落盘文件规划器能否解析”才是致命接口。</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>SkillOpt（Gold31 对照）</strong><br>
+          <span class="mech-tag">E2 有界编辑 · 接通原 verifier (V2)</span>
+        </td>
+        <td><span class="badge b-green">2/2</span></td>
+        <td>在 Skill 里强制要求把最终落盘文件交回官方解析器 <code>PDDLReader.parse_plan</code> 读回校验；运行中当场抓出一个类型错误并现场修通。</td>
+        <td><strong>接通外部正式验收器，逼出真闭环自检：</strong>Gold31 中 SkillOpt 把原官方验收器的真实报错接回编辑闭环，倒逼它在 Skill 中写死了落盘回读约束，彻底堵住序列化/语法错误。</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>MMG2Skill</strong><br>
+          <span class="mech-tag">标准库写出接口</span>
+        </td>
+        <td><span class="badge b-green">2/2</span></td>
+        <td>重跑时调用规划库自带的 <code>writer.write_plan(...)</code>，直接按验收程序可读的标准 PDDL 语法保存。</td>
+        <td>走标准库序列化接口，直接绕开了手工格式化引入的语法偏差。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong>零成本离线验证铁证：</strong>我们直接拿 WML 当时交上去的原文件做离线重放——<strong>原封不动保留全部 17 步动作、参数、大小写和顺序</strong>，只把文件语法从 <code>move(参数)</code> 转回标准 PDDL 格式再交给原验收器，成绩立刻从 <strong>1/2 恢复到 2/2</strong>。<br>
+    <strong>机制结论：</strong>差别不在模型推理能力，而在自检机制的层级——<strong>无外部验收闭环（V1）</strong>写出的往往是“内存假自检”；只有让<strong>正式解析器回读最终交付物</strong>，才能真正拦住落盘阶段的错误。
+  </div>
+
+  <h2 id="case3">案例三：回流焊温度曲线 —— 三家都是 7/7，为什么 SkillOpt 改错规则还能放行？</h2>
+  <p><strong>任务背景（<code>single-manufacturing-equipment-maintenance-RI-002</code>）：</strong>从多个温度探头中选出一个代表探头。题目规则非常明确：<strong>先看谁在高温区停留时间（TAL）最短；如果停留时间打平，就选编号更小的探头。</strong>SkillHone、WML、SkillOpt 在这个单点条件上全拿 <strong>7/7 满分</strong>，但拆开补丁和代码，这题直接揭示了<strong>“原论文机制 vs 实跑退化”的致命后果</strong>：</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%">方法与自身机制</th>
+        <th style="width:14%">原题成绩</th>
+        <th style="width:30%">补丁写法 vs 执行器实现</th>
+        <th style="width:36%">机制因果拆解（为什么会这样）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <strong>SkillOpt</strong><br>
+          <span class="mech-tag">D1 · E2 有界编辑 · 原 V3 实跑退化为 V2</span>
+        </td>
+        <td><span class="badge b-red">7/7（规则已改错）</span></td>
+        <td>补丁把规则改成了<strong>“停留时间相同，先比峰温，再比编号”</strong>，排序键变成 <code>(TAL, peak_temp, sensor_id)</code>；执行器 100% 忠实照做，原题照样给了 7/7！</td>
+        <td><strong>门控退化到 V2 单题打分，放行了过拟合错规则：</strong>SkillOpt 原论文设计用 V3 独立验证集防退步，但在单点控制批里退化成了只看当前单题得分（V2）。它从单条轨迹（D1）反思时过度拟合了当前数据表面特征，塞进错规则；因为原题恰好没撞上平局峰温冲突，V2 门控直接给 7/7 放行。</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>SkillHone</strong><br>
+          <span class="mech-tag">说明+脚本双载体 · E3 跨轮累积</span>
+        </td>
+        <td><span class="badge b-green">7/7</span></td>
+        <td>把正确选法清楚写进 Skill，生成的代码也严格按 <code>(停留时间, 探头编号)</code> 排序，说明与实现逐项对上。</td>
+        <td><strong>双载体同步修改，规则落进代码最稳：</strong>不只停留在自然语言，而是把精确排序键同步固化到说明与实现中，换双探头反例也能稳定泛化。</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>WML</strong><br>
+          <span class="mech-tag">仅改自然语言说明 · 一次冻结</span>
+        </td>
+        <td><span class="badge b-amber">7/7</span></td>
+        <td>改完后的自然语言说明依然比较含糊，允许多种选法；执行器自己逐个算停留时间、取最小值，这次碰巧算对。</td>
+        <td><strong>纯自然语言补丁未收口：</strong>不改脚本、也缺少多轮反例测试，规则没有钉死，单点靠执行器自己算对，放到多点或换题时极易漂移。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>零成本离线反例：把两个探头摆在一起，错误立刻现形</h3>
+  <p>不需要重新调用大模型，直接运行 SkillOpt 当时归档的 Python 代码，喂给它一组极简双探头输入：</p>
+  <table>
+    <thead>
+      <tr>
+        <th>输入探头</th>
+        <th>高温区停留时间（TAL）</th>
+        <th>峰值温度（peak_temp）</th>
+        <th>按题意正确答案</th>
+        <th>SkillOpt 归档代码输出</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>TC01</code></td>
+        <td>10 秒</td>
+        <td>250°C</td>
+        <td rowspan="2" style="vertical-align:middle"><strong style="color:#1a7f37">应选 TC01</strong><br><small>停留时间打平，选编号更小者</small></td>
+        <td rowspan="2" style="vertical-align:middle"><strong style="color:#cf222e">错选 TC02</strong><br><small>被多加的“先比峰温”带偏（230°C &lt; 250°C）</small></td>
+      </tr>
+      <tr>
+        <td><code>TC02</code></td>
+        <td>10 秒</td>
+        <td>230°C</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout danger">
+    <strong>这一例把整个机制分析推深了一层：</strong>案例一（财报）说明不能只看满分，要查<strong>执行器有没有用上修改</strong>；案例三（回流焊）直接证明——<strong>哪怕编辑再受控（E2）、执行器 100% 忠实照做且拿了满分，只要把关门控退化到单题打分（V2），照样拦不住改歪的规则</strong>。这从实测上坐实了为什么必须引入反事实/边界反例检验（D4）与跨题回归门控（V3/V4）。
+  </div>
+
+  <h2>总结：三个案例如何把“方法机制”与“文献分类”串成闭环</h2>
+  <ul>
+    <li><strong>归因层（案例一 · 财报）：</strong>同样 2/2 满分，拆出“纯改说明对准指引缺失（SkillRevise）/ 文本补丁缺校验靠执行器兜底（MMG2Skill）/ 多轮即停混入重跑波动（SkillHone）”三种机制效应，解释全表超一半已归类满分并非来自修改本身。</li>
+    <li><strong>自检层（案例二 · 机场规划）：</strong>同样 17 步正确动作，对比“V1 无外部回传的内存假自检（WML）”与“接通官方解析器回读（SkillOpt Gold31）”，解释 52 篇中 15 篇 V1 代理自检为何频频失效。</li>
+    <li><strong>门控层（案例三 · 回流焊）：</strong>同样 7/7 满分，用零成本离线反例证明“原论文 V3 退化为实跑 V2 单题打分（SkillOpt）”拦不住改错的规则，直接呼应 52 篇文献调研中“D4 反事实检验（仅 4 篇）与 V3/V4 强门控极度稀缺”的核心结论。</li>
+  </ul>
+</article>
+</body>
+</html>

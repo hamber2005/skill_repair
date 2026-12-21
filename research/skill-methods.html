@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill 修复与生成 52 篇方法分类结果与依据</title>
+<style>
+:root {
+  --bg: #f8f9fb;
+  --card: #ffffff;
+  --ink: #1a1f2c;
+  --muted: #5a6475;
+  --line: #e3e7ef;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --teal: #0f766e;
+  --teal-soft: #f0fdfa;
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --slate: #475569;
+  --slate-soft: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 15px;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+header.hero {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 22px;
+}
+header.hero .kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: .04em;
+  margin-bottom: 6px;
+}
+header.hero h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.3;
+}
+header.hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.kpi {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.kpi .num {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.kpi .lbl {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+section.block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin-bottom: 20px;
+}
+section.block h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+section.block h2 .tag {
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+section.block .sub {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+table.clean {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+table.clean th, table.clean td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.clean th {
+  background: #f4f6fa;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+}
+table.clean tr:hover td {
+  background: #fafcff;
+}
+.bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 130px;
+}
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.dev-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.dev-col {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #fcfdff;
+}
+.dev-col h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.dev-col .hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.dev-item {
+  border-top: 1px dashed var(--line);
+  padding: 10px 0;
+}
+.dev-item:first-of-type { border-top: none; padding-top: 2px; }
+.dev-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.dev-head strong { font-size: 13.5px; color: var(--ink); }
+.dev-head .cnt {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 1px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.dev-crit { font-size: 12.8px; color: var(--muted); margin: 0 0 4px; }
+.dev-rep { font-size: 12.5px; color: #334155; margin: 0; }
+.insights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.insight-card {
+  border-radius: 11px;
+  padding: 15px 17px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.insight-card h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.insight-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #334155;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.controls select, .controls input {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13.5px;
+  background: #fff;
+  color: var(--ink);
+}
+.controls input { min-width: 220px; flex: 1; }
+.controls button {
+  padding: 7px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.controls button:hover { background: var(--slate-soft); }
+.count-pill {
+  font-size: 13px;
+  color: var(--muted);
+  margin-left: auto;
+}
+.pill {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin: 1px 3px 1px 0;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.pill-g { background: var(--slate-soft); color: #334155; }
+.pill-d { background: var(--accent-soft); color: var(--accent); }
+.pill-e { background: var(--teal-soft); color: var(--teal); }
+.pill-v { background: var(--amber-soft); color: var(--amber); }
+a.paper-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+a.paper-link:hover { text-decoration: underline; }
+.run-note {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: #64748b;
+  background: #f8fafc;
+  border-left: 3px solid #cbd5e1;
+  padding: 4px 8px;
+  border-radius: 0 6px 6px 0;
+}
+@media (max-width: 920px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .dev-grid, .insights { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body><div class="research-home-link" style="max-width:1440px;margin:0 auto;padding:12px 20px;font:600 15px/1.5 system-ui,sans-serif"><a href="./index.html" style="color:#155f59;text-decoration:underline;text-underline-offset:3px">研究资料汇总</a></div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">相关工作方法分类 · 85 篇调研中聚焦 52 篇 Skill 修复与生成工作（其余 33 篇纯评测/编排/训练已剥离）</div>
+    <h1>Skill 修复方法两级分类结果与分类依据</h1>
+    <p>先按<strong>「谁决定新内容」</strong>保留原有 5 大类（一级分类），再用<strong>「D 怎么找错 × E 怎么改 × V 怎么决定留下」</strong>三阶段把扎堆在第一类的 33 篇彻底拆开（二级分类）。</p>
+    <div class="kpi-row">
+      <div class="kpi"><div class="num">52 篇</div><div class="lbl">纳入分类的 Skill 修复/生成方法</div></div>
+      <div class="kpi"><div class="num">33 篇 (63.5%)</div><div class="lbl">一级分类扎堆在「模型自由写文字/脚本」</div></div>
+      <div class="kpi"><div class="num">27 篇 (51.9%)</div><div class="lbl">演化端采用「E1 单线直接改写」</div></div>
+      <div class="kpi"><div class="num">仅 4 篇 (7.7%)</div><div class="lbl">诊断端做到「D4 假设证伪/反事实检验」</div></div>
+    </div>
+  </header>
+
+  <section class="block">
+    <h2>一、一级分类结果与依据 <span class="tag">按「谁动手、改什么」分 5 组</span></h2>
+    <p class="sub">先看修改动作本身的自由度与载体：是大模型直接写自然语言/脚本，还是受结构约束、按规则替换、人工参照，或只生成临时指导/记忆库。</p>
+    <table class="clean">
+      <thead>
+        <tr>
+          <th style="width:22%">一级分类</th>
+          <th style="width:15%">篇数与占比</th>
+          <th style="width:33%">分类依据（怎么辨认）</th>
+          <th style="width:30%">典型代表方法</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 模型写文字或脚本</strong></td>
+          <td><div class="bar-wrap"><strong>33 篇</strong> (63.5%)<div class="bar" style="width:90px"></div></div></td>
+          <td>最终写进候选 Skill 的新说明或脚本措辞完全由大模型自由生成，不限制修改位置或语法模板。</td>
+          <td>SkillRevise、WML、MMG2Skill、SkillHone、SkillAxe、SkillGrad、SkillBoost、GEPA、Skill∞</td>
+        </tr>
+        <tr>
+          <td><strong>2. 模型编辑受结构或操作规则约束</strong></td>
+          <td><div class="bar-wrap"><strong>7 篇</strong> (13.5%)<div class="bar" style="width:22px;background:#0f766e"></div></div></td>
+          <td>虽然还是模型改写，但宿主程序用语法树、契约、区段锚点或受限算子锁死了“哪一段能改、怎么改”。</td>
+          <td>SkillOpt、Synapse、ContractSkill、RESKILL、SkillTracer、SkillScriptBench</td>
+        </tr>
+        <tr>
+          <td><strong>3. 主要生成新指导、记忆或技能库</strong></td>
+          <td><div class="bar-wrap"><strong>7 篇</strong> (13.5%)<div class="bar" style="width:22px;background:#b45309"></div></div></td>
+          <td>不是原地修补旧 Skill 的缺陷，而是面向当前任务临时合成指导、反思记忆或沉淀新的成功技能库。</td>
+          <td>SkillTTA、Voyager、Reflexion、SkillGen、AutoSkill、SkillX、SkillCenter</td>
+        </tr>
+        <tr>
+          <td><strong>4. 按规则产生修改，或选择已有替换项</strong></td>
+          <td><div class="bar-wrap"><strong>4 篇</strong> (7.7%)<div class="bar" style="width:13px;background:#be123c"></div></div></td>
+          <td>不靠大模型自由重写，而是靠确定性程序规则恢复/标注，或在预先登记的替换项/状态表里做选择。</td>
+          <td>DAAF、Bayesian-Agent、SkillOps、SkillDiff</td>
+        </tr>
+        <tr>
+          <td><strong>5. 研究人员准备参照修改</strong></td>
+          <td><div class="bar-wrap"><strong>1 篇</strong> (1.9%)<div class="bar" style="width:5px;background:#64748b"></div></div></td>
+          <td>由研究者手工构造最小修补包作为对照基准，用来观察修补对执行器的因果影响。</td>
+          <td>WildSkills</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <h2>二、二级分类依据与分布结果 <span class="tag">D 诊断 × E 演化 × V 把关</span></h2>
+    <p class="sub">因为 33 篇都用大模型写补丁，只看“改写动作”分不开；把修复闭环拆成<strong>怎么找错（D）</strong>、<strong>怎么迭代演化（E）</strong>、<strong>怎么选版把关（V）</strong>三步，方法的实质差异立刻浮现。</p>
+    <div class="dev-grid">
+      <div class="dev-col">
+        <h3>D · 怎么找错（诊断）</h3>
+        <p class="hint">决定“问题定位准不准、会不会改歪”</p>
+        <div class="dev-item">
+          <div class="dev-head"><strong>D1 · 单轨迹反思</strong><span class="cnt">16 篇</span></div>
+          <p class="dev-crit">依据：只看一条失败轨迹和报错，让模型自己复盘原因。</p>
+          <p class="dev-rep">代表：SkillRevise、MMG2Skill、SkillHone、SkillAdaptor、SKILLER</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>D2 · 对比式归因</strong><span class="cnt">11 篇</span></div>
+          <p class="dev-crit">依据：把成功/失败、有/无 Skill 或多条轨迹并排对比，找差异归因。</p>
+          <p class="dev-rep">代表：SkillAxe、SkillGrad、SkillPlumber、SkillNEO、SkillEvolver</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>D3 · 结构/契约辅助定位</strong><span class="cnt">10 篇</span></div>
+          <p class="dev-crit">依据：借助步骤图、代码语法树、契约检查或锚点先锁定故障位置。</p>
+          <p class="dev-rep">代表：WML、Synapse、ContractSkill、SkillTracer、TextGrad</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>D4 · 假设证伪与反事实检验</strong><span class="cnt">4 篇</span></div>
+          <p class="dev-crit">依据：提出竞争性故障假设，主动构造反事实/小测试把假原因排掉。</p>
+          <p class="dev-rep">代表：SkillHEX、HDSO、RESKILL、DAAF</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>D0 · 人工指定/成功经验抽取</strong><span class="cnt">5 篇</span></div>
+          <p class="dev-crit">依据：不从失败诊断，直接由人工指定或从成功轨迹提炼经验。</p>
+          <p class="dev-rep">代表：SkillTTA、Voyager、AutoSkill、WildSkills</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>未明确 / 不适用</strong><span class="cnt">6 篇</span></div>
+          <p class="dev-crit">依据：原文未披露具体诊断机制，或属于技能库聚合框架。</p>
+          <p class="dev-rep">代表：COBRA-Skills、SkillOpt-Lite、Bayesian-Agent 等</p>
+        </div>
+      </div>
+
+      <div class="dev-col">
+        <h3>E · 怎么改（演化）</h3>
+        <p class="hint">决定“修改是一次豪赌，还是受控搜索”</p>
+        <div class="dev-item">
+          <div class="dev-head"><strong>E1 · 单线直接改写/生成</strong><span class="cnt">27 篇</span></div>
+          <p class="dev-crit">依据：单条路径直接重写说明或脚本，不做多候选并行搜索。</p>
+          <p class="dev-rep">代表：SkillRevise、WML、MMG2Skill、SkillAxe、SkillTTA、SkillAdaptor</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>E4 · 多候选搜索与协同演化</strong><span class="cnt">10 篇</span></div>
+          <p class="dev-crit">依据：一次生成多个候选补丁，用进化、Pareto 或多臂搜索择优。</p>
+          <p class="dev-rep">代表：SkillBoost、GEPA、Skill∞、SkillHEX、SkillMOO、EvoSkill</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>E2 · 受限局部编辑/规则修复</strong><span class="cnt">10 篇</span></div>
+          <p class="dev-crit">依据：限定最小局部编辑算子、结构区段写回或确定性规则替换。</p>
+          <p class="dev-rep">代表：Synapse、ContractSkill、RESKILL、DAAF、SkillOps、SkillDiff</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>E3 · 梯度/动量跨轮累积</strong><span class="cnt">4 篇</span></div>
+          <p class="dev-crit">依据：把文本反馈当“梯度/动量”跨轮累积更新，平滑单轮噪声。</p>
+          <p class="dev-rep">代表：SkillHone、SkillGrad、SkillAdam、TextGrad</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>不适用</strong><span class="cnt">1 篇</span></div>
+          <p class="dev-crit">依据：纯人工对照修补包。</p>
+          <p class="dev-rep">代表：WildSkills</p>
+        </div>
+      </div>
+
+      <div class="dev-col">
+        <h3>V · 怎么决定留下（把关）</h3>
+        <p class="hint">决定“改歪的补丁能不能被挡在门外”</p>
+        <div class="dev-item">
+          <div class="dev-head"><strong>V1 · 无门控或代理自检</strong><span class="cnt">15 篇</span></div>
+          <p class="dev-crit">依据：改完直接用，或只靠大模型自己审一遍/自评，无外部实测门控。</p>
+          <p class="dev-rep">代表：SkillAxe、MMG2Skill、SkillGrad、SkillTTA、Reflexion</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>V3 · 跨题/回归集防退步门控</strong><span class="cnt">12 篇</span></div>
+          <p class="dev-crit">依据：拿留出题或回归测试集验证，防止“修好这题、搞坏别题”。</p>
+          <p class="dev-rep">代表：SkillHone、SkillAdaptor、SkillBoost、HDSO、EvoSkill</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>V4 · 多目标/预算感知筛选</strong><span class="cnt">8 篇</span></div>
+          <p class="dev-crit">依据：在分数之外同时约束成本、长度、泛化或 Pareto 帕累托前沿。</p>
+          <p class="dev-rep">代表：GEPA、SkillHEX、Skill∞、SkillMOO、COBRA-Skills</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>V2 · 同题实测分数门控</strong><span class="cnt">7 篇</span></div>
+          <p class="dev-crit">依据：只在当前失败题上重跑打分，分数提高（或持平）就接收。</p>
+          <p class="dev-rep">代表：SkillRevise、WML、SkillPlumber、ContractSkill、RESKILL</p>
+        </div>
+        <div class="dev-item">
+          <div class="dev-head"><strong>不适用 / 未明确</strong><span class="cnt">10 篇</span></div>
+          <p class="dev-crit">依据：偏诊断/基准或未给出明确版本留存门控。</p>
+          <p class="dev-rep">代表：SkillTracer、TextGrad、SkillOps、WildSkills 等</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>三、分类分布给我们的核心启示 <span class="tag">为什么实验里频繁出现“伪修复”</span></h2>
+    <p class="sub">把 52 篇论文的分布和我们组内控制实验的现象放在一起看，结论高度呼应：</p>
+    <div class="insights">
+      <div class="insight-card">
+        <h4>1. 严重扎堆在「D1/E1/V1」轻闭环</h4>
+        <p>52 篇里 33 篇都是大模型自由改写，27 篇只走单线直接改写（E1），22 篇要么无门控/只靠自检（V1, 15 篇），要么只看单题分数（V2, 7 篇）。大量工作把精力花在“怎么让模型写出一段看起来有道理的补丁”，却没管补丁到底有没有被执行器用上。</p>
+      </div>
+      <div class="insight-card">
+        <h4>2. 强诊断（D4）与强把关（V3/V4）极稀缺</h4>
+        <p>真正会先做反事实/假设证伪的 D4 只有 4 篇；在选版端，只看单题分数（V2）和代理自检（V1）挡不住“平分退步”“改错仍满分”和“执行器随机性重跑过关”——这正是我们在机场规划、回流焊等案例里反复抓到的根因。</p>
+      </div>
+      <div class="insight-card">
+        <h4>3. 未来改进方向：按模块拼强闭环</h4>
+        <p>下一代 Skill 修复不应再卷“换个 Prompt 让大模型自由重写”，而应做模块级组合：<strong>反事实/契约定位（D3/D4）+ 受限局部写回（E2）+ 跨题防退步与子项无回退门控（V3/V4）</strong>。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>四、全部 52 篇逐篇分类总表 <span class="tag">支持即时筛选与搜索</span></h2>
+    <p class="sub">点击方法名可直达原论文；可按一级分类或 D/E/V 任意组合筛选，组内实跑过的方法下方附带“原论文 vs 组内实跑”对照说明。</p>
+    <div class="controls">
+      <input id="q" type="search" placeholder="搜索方法名或机制关键词（如 SkillOpt、反事实、回归）...">
+      <select id="fg"><option value="">全部一级分类 (52)</option></select>
+      <select id="fd"><option value="">全部 D · 诊断</option></select>
+      <select id="fe"><option value="">全部 E · 演化</option></select>
+      <select id="fv"><option value="">全部 V · 把关</option></select>
+      <button id="reset">重置筛选</button>
+      <span class="count-pill" id="cnt"></span>
+    </div>
+    <table class="clean">
+      <thead>
+        <tr>
+          <th style="width:16%">方法名</th>
+          <th style="width:16%">一级分类 &amp; 载体</th>
+          <th style="width:24%">二级 D × E × V</th>
+          <th style="width:44%">核心机制与分类依据</th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </section>
+</div>
+
+<script id="records" type="application/json">[{"group": "模型写文字或脚本", "name": "SkillAxe", "d": "D2 · 对比式归因", "e": "E1 · 单线直接改写/生成", "v": "V1 · 无门控或代理自检", "carrier": "仅说明", "run": "原 (D2,E1,V1) → Opus 控制批 (未明确,E1,V1)：原轨迹或给定条件下做一轮适配，资料未证实逐项复现四轴配对审查；正式评分在适配后。", "blurb": "配对看有、无 Skill 时的表现，从触发、遵循、效果和解法覆盖四方面找问题，再由模型改说明。", "link": "https://arxiv.org/html/2606.10546v1", "note": "修订靠过程评审，后续未见题评测单列。", "evidence": "https://github.com/linyouxue/skill-repair-benchmark/blob/9e65a0042e8a10b653968a69ae4070df23bd6cc1/controlled-skill-repair-experiments/result/skillaxe-claude4.7/results-summary.json", "block": "E1 · 先做对照或逐项审查，再改写"}, {"group": "模型写文字或脚本", "name": "SkillRevise", "d": "D1 · 单轨迹反思", "e": "E1 · 单线直接改写/生成", "v": "V2 · 同题实测分数门控", "carrier": "仅说明", "run": "原 (D1,E1,V2) → Gold31／控制批 (D1,E1,V2)：同题复跑选版，原包首轮满分可直接结束。历史整题有接受同分的记录，同一 V2 内阈值也可不同。", "blurb": "从失败轨迹找出要改的说明，检索修订原则，重做原题后按实测效用留版。", "link": "https://arxiv.org/html/2606.01139v4", "note": "已成功的步骤写进保留要求；接受决定看同题结果。", "evidence": "https://github.com/linyouxue/skill-repair-benchmark/blob/9e65a0042e8a10b653968a69ae4070df23bd6cc1/evaluation/results/Skillrevise/tasks/dialogue-parser/provenance.json", "block": "E1 · 从一次执行入手，沿一条线改写"}, {"group": "模型写文字或脚本", "name": "WML", "d": "D3 · 结构/契约辅助定位", "e": "E1 · 单线直接改写/生成", "v": "V2 · 同题实测分数门控", "carrier": "仅说明", "run": "原 (D3,E1,V2) → 位置提示控制批 GPT-5.2 (D0,E1,V1)：起始材料给出位置，模型诊断后一次冻结。正式执行分没有返回修复器；其他整题批次另计。", "blurb": "把错误定位到工作流节点，单个机制改资源说明，多个机制配合出错就改衔接规则，再用原批次复跑。", "link": "https://arxiv.org/html/2607.20999v1", "note": "原文 §3.3 在同一训练小批上接受或回滚，按 V2 的同输入口径计；编译生成的执行代码另算。", "evidence": "https://github.com/linyouxue/skill-repair-benchmark/blob/9e65a0042e8a10b653968a69ae4070df23bd6cc1/controlled-skill-repair-experiments/result/wml-gpt5.2/controlled22/evidence/repair/location-pddl-airport-planning/response.json", "block": "E1 · 先定位结构或检验假设，再改写"}, {"group": "模型写文字或脚本", "name": "MMG2Skill", "d": "D1 · 单轨迹反思", "e": "E1 · 单线直接改写/生成", "v": "V1 · 无门控或代理自检", "carrier": "仅说明", "run": "原 (D1,E1,V1) → 控制批 GPT-5.2 (D1,E1,V2)：从起始变体而非人类指南开始；逐轮用同题实测反馈，按清单冻结终选包。", "blurb": "模型把图文指南写成步骤，读一轮的截图和动作记录补遗漏，由轨迹分析器判断是否还要改。", "link": "https://arxiv.org/html/2606.01993v1", "note": "修订阶段用可见轨迹估计成功，正式任务验收另计。", "evidence": "https://github.com/linyouxue/skill-repair-benchmark/blob/9e65a0042e8a10b653968a69ae4070df23bd6cc1/controlled-skill-repair-experiments/result/mmg2skill-gpt5.2-xhigh/results-summary.json", "block": "E1 · 从一次执行入手，沿一条线改写"}, {"group": "模型写文字或脚本", "name": "SkillAdaptor", "d": "D1 · 单轨迹反思", "e": "E1 · 单线直接改写/生成", "v": "V3 · 跨题/回归集防退步门控", "carrier": "仅说明", "run": "原 (D1,E1,V3) → GPT-4.1 提案批 (D1,E1,不适用)：读 GPT-5.2 失败轨迹，只收修订或新建提案；有外部评审，没有运行原 Validator 的采用、重试和回滚。", "blurb": "先找一条轨迹里最早还能纠正的决策，再改与它有关的 Skill，由留出样例决定采用或回滚。", "link": "https://arxiv.org/html/2606.01311v1", "note": "也允许新建说明；定位到某处不等于宿主强制限制写回。", "evidence": "https://github.com/linyouxue/skill-repair-benchmark/blob/a36c7e6b7eca9a65d96ce59b71b07a8cefa8e7f8/evaluation/results/SkillAdaptor-GPT41-SkillsBench31-20260923/README.md", "block": "E1 · 从一次执行入手，沿一条线改写"}, {"group": "模型写文字或脚本", "name": "SelfEvoSkill（原 SkillAudit）", "d": "D2 · 对比式归因", "e": "E1 · 单线直接改写/生成", "v": "V1 · 无门控或代理自检", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "对照同题带与不带 Skill 的行为，审查器指出有害和有益的段落，编辑器据此局部增删。", "link": "https://arxiv.org/html/2606.14239v2", "note": "保留原有效片段是审查要求；隐藏验收在演化结束后进行。", "evidence": "", "block": "E1 · 先做对照或逐项审查，再改写"}, {"group": "模型写文字或脚本", "name": "SkillPlumber", "d": "D2 · 对比式归因", "e": "E1 · 单线直接改写/生成", "v": "V2 · 同题实测分数门控", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "逐条核对指令是否适用、执行器是否照做，维护代理改写问题指令，再跑原题直到通过或停止。", "link": "https://arxiv.org/html/2611.25429v1", "note": "诊断也回看历史假设；库中跨题经验是诊断输入。原文限定只改说明。", "evidence": "", "block": "E1 · 先做对照或逐项审查，再改写"}, {"group": "模型写文字或脚本", "name": "Skill Transfer", "d": "D2 · 对比式归因", "e": "E1 · 单线直接改写/生成", "v": "V3 · 跨题/回归集防退步门控", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "对齐同题强弱执行器的轨迹，把弱模型漏做的步骤补进说明，再按留出验证集的通过率选版。", "link": "https://arxiv.org/html/2611.18624v1", "note": "出现次数增加的错误会触发撤回或缩小改动。强执行器的成功轨迹是额外输入。", "evidence": "", "block": "E1 · 先做对照或逐项审查，再改写"}, {"group": "模型写文字或脚本", "name": "SKILLER", "d": "D1 · 单轨迹反思", "e": "E1 · 单线直接改写/生成", "v": "V2 · 同题实测分数门控", "carrier": "说明+脚本", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "评论者读小模型的一次失败，改写者补步骤或辅助脚本，在逐题协议中实跑并保留可用版本。", "link": "https://arxiv.org/html/2608.10538v2", "note": "主码取 SkillsBench 逐题协议；GAIA、EarthBench 另有留出实例评估。", "evidence": "", "block": "E1 · 从一次执行入手，沿一条线改写"}, {"group": "模型写文字或脚本", "name": "SkillForge（云技术支持）", "d": "D2 · 对比式归因", "e": "E1 · 单线直接改写/生成", "v": "V1 · 无门控或代理自检", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "先按知识、工具、澄清和表达审查每张工单，再汇总反复出现的缺口，直接改对应章节。", "link": "https://arxiv.org/html/2604.08618v2", "note": "四维审查后写入下一版；专家回复和留出集用于评价，含文本参考文件。", "evidence": "", "block": "E1 · 先做对照或逐项审查，再改写"}, {"group": "模型写文字或脚本", "name": "SkillHone", "d": "D1 · 单轨迹反思", "e": "E3 · 梯度/动量跨轮累积", "v": "V3 · 跨题/回归集防退步门控", "carrier": "说明+脚本", "run": "原 (D1,E3,V3) → 控制批 GPT-5.2 (D1,E3,V2)：沿用工作区和历史提交，改动后跑原题，首个满分可停止。E3 指沿用历史，不表示实跑用了数值梯度。", "blurb": "从问题记录和复现线索出发，代理参考历次提案及其得失继续改包，通过回归检查再审查采用。", "link": "https://arxiv.org/html/2606.08671v4", "note": "按跨轮继承决策历史归 E3；没有把版本记录等同于数值动量。优化侧看到的是评测侧整理、脱敏后的报告。", "evidence": "https://github.com/linyouxue/skill-repair-benchmark/blob/9e65a0042e8a10b653968a69ae4070df23bd6cc1/controlled-skill-repair-experiments/result/skillhone-gpt5.2-xhigh/results-summary.json", "block": "E3 · 用文字梯度或以往的修改记录更新"}, {"group": "模型写文字或脚本", "name": "SkillGrad", "d": "D2 · 对比式归因", "e": "E3 · 梯度/动量跨轮累积", "v": "V1 · 无门控或代理自检", "carrier": "仅说明", "run": "原 (D2,E3,V1) → 控制批 GPT-5.2 (D1,E3,V2)：以本题有效失败驱动诊断、动量、改写，最多五个有效轮，已通过即冻结。原文固定轮数后用末版。", "blurb": "比较成败轨迹形成文字修改方向，用历史动量合并多轮证据，再把更新写进主说明或参考文件。", "link": "https://arxiv.org/html/2605.27760v1", "note": "论文固定轮数后评估最终版；训练分和留出终评均未用于选历史最佳。", "evidence": "https://github.com/linyouxue/skill-repair-benchmark/blob/9e65a0042e8a10b653968a69ae4070df23bd6cc1/controlled-skill-repair-experiments/result/skillgrad-gpt5.2-controlled22/README.md", "block": "E3 · 用文字梯度或以往的修改记录更新"}, {"group": "模型写文字或脚本", "name": "SkillNEO", "d": "D2 · 对比式归因", "e": "E4 · 多候选搜索与协同演化", "v": "V2 · 同题实测分数门控", "carrier": "说明+脚本", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "比较不同版本在同题上走过的步骤，允许低分分支继续繁衍，发布版则看同题实测收益。", "link": "https://arxiv.org/html/2610.20926v2", "note": "探索时留下低分后代与最后发布哪版分开；子版本可带辅助脚本。", "evidence": "", "block": "E4 · 多路演化，由代理、原题或验证集把关"}, {"group": "模型写文字或脚本", "name": "SkillHEX", "d": "D4 · 假设证伪与反事实检验", "e": "E4 · 多候选搜索与协同演化", "v": "V4 · 多目标/预算感知筛选", "carrier": "未明确", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "把故障解释写成小测试，在缓存产物上排除站不住的解释，再把后续执行机会分给不同修订分支。", "link": "https://arxiv.org/html/2608.05628v1", "note": "主码取树搜索的预算分配，真实任务分也用于比较版本；诊断用的小测试不自动算作交付脚本。", "evidence": "", "block": "E4 · 搜索时兼顾成本、预算或不同实例的优势"}, {"group": "模型写文字或脚本", "name": "CoEvoSkills", "d": "D1 · 单轨迹反思", "e": "E4 · 多候选搜索与协同演化", "v": "V1 · 无门控或代理自检", "carrier": "说明+脚本", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "代理验收器根据当次运行产物给出反馈，生成器改包，验收器也更新自己的测试。", "link": "https://arxiv.org/html/2604.01687", "note": "协同演化的是包和代理测试。隐藏正式测试在冻结后进行。", "evidence": "", "block": "E4 · 多路演化，由代理、原题或验证集把关"}, {"group": "模型写文字或脚本", "name": "HDSO", "d": "D4 · 假设证伪与反事实检验", "e": "E1 · 单线直接改写/生成", "v": "V3 · 跨题/回归集防退步门控", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "先写可被推翻的假设，用同一批任务配对跑新旧版，再用分组退步和行为证据决定能否入库。", "link": "https://arxiv.org/html/2606.22330v1", "note": "也看动作步数；已有任务组是否退步是能拦下候选的条件。", "evidence": "", "block": "E1 · 先定位结构或检验假设，再改写"}, {"group": "模型写文字或脚本", "name": "Evolving to Match Capabilities", "d": "D1 · 单轨迹反思", "e": "E1 · 单线直接改写/生成", "v": "不适用", "carrier": "说明+脚本", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "改写器按实验给定的证据适配说明，程序剔除不能加载或违反内容约束的候选。", "link": "https://arxiv.org/html/2610.33024v1", "note": "主码取自演化臂：读上轮轨迹和验收反馈。一次性适配臂没有轨迹；写回按文件，只有可加载及防抄答案的硬门槛。", "evidence": "", "block": "E1 · 从一次执行入手，沿一条线改写"}, {"group": "模型写文字或脚本", "name": "SkillAdam", "d": "D1 · 单轨迹反思", "e": "E3 · 梯度/动量跨轮累积", "v": "V3 · 跨题/回归集防退步门控", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "先从执行反馈提出修改意见，再综合历轮方向和收益调节改幅，验证集超过当前版本才采纳。", "link": "https://arxiv.org/html/2609.08944v1", "note": "D1 指每次反思的输入，可批量汇总；历史积累放在 E3，持久文件另记最佳版本。", "evidence": "", "block": "E3 · 用文字梯度或以往的修改记录更新"}, {"group": "模型写文字或脚本", "name": "SkillBoost", "d": "D1 · 单轨迹反思", "e": "E4 · 多候选搜索与协同演化", "v": "V3 · 跨题/回归集防退步门控", "carrier": "仅说明", "run": "原 (D1,E4,V3) → 机场固定材料的离线选版检查 (不适用,不适用,未明确)：复用已有材料，没有重新诊断或生成；不能据此计作正式整题复现。", "blurb": "从轨迹找第一个偏差，围绕同一原因写多种补丁，先过失败样例，再查整个开发集的净收益和退步。", "link": "https://arxiv.org/html/2607.26643v4", "note": "同题筛选是第一关，主码取最后能拦住破坏旧能力的开发集关卡。", "evidence": "https://hamber2005.github.io/skill_repair/related-work/#paper-skillboost", "block": "E4 · 多路演化，由代理、原题或验证集把关"}, {"group": "模型写文字或脚本", "name": "COBRA-Skills", "d": "未明确", "e": "E4 · 多候选搜索与协同演化", "v": "V4 · 多目标/预算感知筛选", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "从轨迹、父版本或多个旧版本构造候选，把有限的执行机会动态分给最值得再试的分支。", "link": "https://arxiv.org/html/2609.11682v1", "note": "并存几种候选来源，未认定唯一诊断法；V4 对应实际分配评测预算。", "evidence": "", "block": "E4 · 搜索时兼顾成本、预算或不同实例的优势"}, {"group": "模型写文字或脚本", "name": "EvoSkill", "d": "D1 · 单轨迹反思", "e": "E4 · 多候选搜索与协同演化", "v": "V3 · 跨题/回归集防退步门控", "carrier": "说明+脚本", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "先从失败记录提取缺失能力，再生成技能目录，在独立验证题上比较哪些候选库能留下。", "link": "https://proceedings.colm.cc/paper_files/paper/2026/hash/2d9a0718883f4a2eecee3c69c7213b05-Abstract-Conference.html", "note": "诊断会汇总多次失败；新目录可含说明、脚本和参考材料。", "evidence": "", "block": "E4 · 多路演化，由代理、原题或验证集把关"}, {"group": "模型写文字或脚本", "name": "SkillEvolver", "d": "D2 · 对比式归因", "e": "E1 · 单线直接改写/生成", "v": "V4 · 多目标/预算感知筛选", "carrier": "说明+脚本", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "对照不同策略的执行结果，由元技能逐轮补领域包，发布前综合训练通过率、轨迹成本和泛化风险选版。", "link": "https://arxiv.org/html/2605.10500", "note": "同轮探索的是执行策略，补丁沿一条线写；干净上下文的审计代理另有一票否决权。", "evidence": "", "block": "E1 · 先做对照或逐项审查，再改写"}, {"group": "模型写文字或脚本", "name": "SkillMOO", "d": "D1 · 单轨迹反思", "e": "E4 · 多候选搜索与协同演化", "v": "V4 · 多目标/预算感知筛选", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "优化器读父版本的执行与失败记录，改技能组合或措辞，在成功率和成本间保留多种取舍。", "link": "https://arxiv.org/html/2604.09297v3", "note": "D1 指从本候选运行读反馈；也有组合增删、换序。主载体按被编辑的指导内容记。", "evidence": "", "block": "E4 · 搜索时兼顾成本、预算或不同实例的优势"}, {"group": "模型写文字或脚本", "name": "SkillOpt-Lite", "d": "未明确", "e": "E1 · 单线直接改写/生成", "v": "V3 · 跨题/回归集防退步门控", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "从多个任务的轨迹提取反复出现的共同问题，形成一份共识改动，用独立验证题决定采纳。", "link": "https://arxiv.org/html/2607.03451v1", "note": "跨题找共性未必有成败对照；E1 取每轮共识编辑，有限预算本身不足以算 V4。", "evidence": "", "block": "E1 · 从多条记录写出一版，诊断主码未明确"}, {"group": "模型写文字或脚本", "name": "Skill∞", "d": "D1 · 单轨迹反思", "e": "E4 · 多候选搜索与协同演化", "v": "V4 · 多目标/预算感知筛选", "carrier": "说明+脚本", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "读父版本的执行记录提出候选，同时改进负责优化的元技能，由元代理决定每轮试几版、何时停止。", "link": "https://arxiv.org/html/2610.35434v1", "note": "还会比较历史并交独立代理审查；V4 取实际按任务调整搜索预算。", "evidence": "", "block": "E4 · 搜索时兼顾成本、预算或不同实例的优势"}, {"group": "模型写文字或脚本", "name": "MUSE-Autoskill", "d": "D1 · 单轨迹反思", "e": "E1 · 单线直接改写/生成", "v": "未明确", "carrier": "说明+脚本", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "技能代理读运行错误和已有备注后改包，代码型技能有测试就先跑测试，失败会触发返修。", "link": "https://arxiv.org/html/2605.27366v2", "note": "有的仅查源轨迹或沙箱反馈；没有一套统一的同题总分或独立回归集门槛。", "evidence": "", "block": "E1 · 从一次执行入手，沿一条线改写"}, {"group": "模型写文字或脚本", "name": "GEPA", "d": "D1 · 单轨迹反思", "e": "E4 · 多候选搜索与协同演化", "v": "V4 · 多目标/预算感知筛选", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "反思模型从执行记录提出新提示，搜索时保留在不同样例上各有所长的版本。", "link": "https://arxiv.org/html/2507.19457", "note": "单条反馈可批量使用；V4 看跨实例互补，不要求每版平均分都领先。", "evidence": "", "block": "E4 · 搜索时兼顾成本、预算或不同实例的优势"}, {"group": "模型写文字或脚本", "name": "TextGrad", "d": "D3 · 结构/契约辅助定位", "e": "E3 · 梯度/动量跨轮累积", "v": "未明确", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "计算图把评价意见送回相关文本变量，优化器用这些文字梯度迭代改写。", "link": "https://arxiv.org/html/2406.07496", "note": "原生对象是文本变量；具体应用决定如何验收，框架没有统一的 Skill 选版门槛。", "evidence": "", "block": "E3 · 用文字梯度或以往的修改记录更新"}, {"group": "模型写文字或脚本", "name": "Skill Coverage", "d": "D2 · 对比式归因", "e": "E1 · 单线直接改写/生成", "v": "V1 · 无门控或代理自检", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "先区分规则是否适用、是否被遵循，RQ3 再让模型重写说明以强调执行器常漏的要求。", "link": "https://arxiv.org/html/2606.20659", "note": "主码只指 RQ3 的候选；重做原任务用于观察效果。", "evidence": "", "block": "E1 · 先做对照或逐项审查，再改写"}, {"group": "模型写文字或脚本", "name": "Harness Updating Is Not Harness Benefit", "d": "未明确", "e": "E1 · 单线直接改写/生成", "v": "V1 · 无门控或代理自检", "carrier": "临时指导或记忆库", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "更新器从经验写出指导供固定执行器使用，再查是否被加载、遵循并改善任务结果。", "link": "https://arxiv.org/html/2605.30621v1#S4.SS2", "note": "更新者和空库之间的比较发生在研究设计层；没有据此给诊断端标 D2。", "evidence": "", "block": "E1 · 从多条记录写出一版，诊断主码未明确"}, {"group": "模型写文字或脚本", "name": "SkillGuard / DriftBench", "d": "D3 · 结构/契约辅助定位", "e": "E1 · 单线直接改写/生成", "v": "不适用", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "探测环境中的契约，按冲突位置提示模型改写，对值替换检查新值已出现、旧值已消失。", "link": "https://arxiv.org/html/2605.10990v1", "note": "原文的字面复验是实在的门槛，但既非代理自检，也没有以任务分或回归集选版。", "evidence": "", "block": "E1 · 先定位结构或检验假设，再改写"}, {"group": "模型写文字或脚本", "name": "When Agent Skills Go Stale", "d": "D3 · 结构/契约辅助定位", "e": "E1 · 单线直接改写/生成", "v": "V4 · 多目标/预算感知筛选", "carrier": "未明确", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "在新环境重放旧探针定位已失效的假设，维护者改受影响内容，再按环境实测表现和成本决定采用。", "link": "https://arxiv.org/html/2611.22525v1#S4", "note": "局部维护多次失败可重建；未据此推定每份候选都改了脚本。", "evidence": "", "block": "E1 · 先定位结构或检验假设，再改写"}, {"group": "模型写文字或脚本", "name": "Rethinking Self-Evolving Agent Skills", "d": "未明确", "e": "E1 · 单线直接改写/生成", "v": "V3 · 跨题/回归集防退步门控", "carrier": "仅说明", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "固定改写流程，分别给成功、失败或混合轨迹，逐轮用开发验证分保留最佳版本。", "link": "https://arxiv.org/html/2608.02636v1", "note": "三种反馈条件涉及不同诊断输入；研究者比较实验组不能替代修订器内部的对比归因。", "evidence": "", "block": "E1 · 从多条记录写出一版，诊断主码未明确"}, {"group": "模型编辑受结构或操作规则约束", "name": "ContractSkill", "d": "D3 · 结构/契约辅助定位", "e": "E2 · 受限局部编辑/规则修复", "v": "V2 · 同题实测分数门控", "carrier": "受限区段或锚点", "run": "原 (D3,E2,V2) → 早期接入 (未明确,未明确,未明确)：材料标注早期复现，未给足可对齐的逐阶段运行记录。", "blurb": "程序逐步检查页面状态，给失效契约报错，修复器只能做局部操作，复跑原任务直至完成或耗尽预算。", "link": "https://arxiv.org/html/2603.20340v1", "note": "V2 依据整题完成判据；步骤检查负责定位。局部算子里各字段的写法未逐项证实。", "evidence": "../weekly_mechanism_update_20261216/方法分类与七项机制.csv", "block": ""}, {"group": "模型编辑受结构或操作规则约束", "name": "Synapse", "d": "D3 · 结构/契约辅助定位", "e": "E2 · 受限局部编辑/规则修复", "v": "V3 · 跨题/回归集防退步门控", "carrier": "受限区段或锚点", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "按控制流和依赖找受影响的规则，宿主限制原文可写区段，再用回归测试和独立验证集决定是否留下。", "link": "https://arxiv.org/html/2611.20856v1", "note": "未命中的原文保留；回归覆盖取决于抽出的依赖关系。", "evidence": "", "block": ""}, {"group": "模型编辑受结构或操作规则约束", "name": "RESKILL", "d": "D4 · 假设证伪与反事实检验", "e": "E2 · 受限局部编辑/规则修复", "v": "V2 · 同题实测分数门控", "carrier": "受限区段或锚点", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "提出几个相互竞争的失败解释，把补丁绑定到解释和作用范围，再用环境复测淘汰解释或继续改。", "link": "https://arxiv.org/html/2609.15684v1", "note": "虽有多种假设和候选，E 的主码取按补丁范围应用；原任务是否恢复决定是否继续。", "evidence": "", "block": ""}, {"group": "模型编辑受结构或操作规则约束", "name": "SkillTracer", "d": "D3 · 结构/契约辅助定位", "e": "E2 · 受限局部编辑/规则修复", "v": "不适用", "carrier": "受限区段或锚点", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "把网页计划画成带状态条件的图，检查哪条边没走通，只修相关节点并复查页面状态。", "link": "https://liyuuuuy.github.io/SkillTracer/", "note": "主阶段是运行中局部恢复；状态转换通过与整份 Skill 按分选版分开记。", "evidence": "", "block": ""}, {"group": "模型编辑受结构或操作规则约束", "name": "SkillOpt", "d": "D1 · 单轨迹反思", "e": "E4 · 多候选搜索与协同演化", "v": "V3 · 跨题/回归集防退步门控", "carrier": "受限区段或锚点", "run": "原 (D1,E4,V3) → Gold31 GPT (D1,E2,V2)：对同题失败提出有界编辑，按原 verifier 接受或回退。GPT 位置提示控制 R2L5 (D0,E2,V1)：每轮有编辑条数和行数上限，修复阶段关闭同题门控。多条 edits 不算多个候选包。", "blurb": "编辑器从带分轨迹提出有界的增删替换，整合候选更新，独立验证集严格提升才接纳。", "link": "https://arxiv.org/html/2605.23904v2", "note": "E4 记候选提案、整合与选取，E2 是同时存在的编辑边界；一级仍在受约束组。", "evidence": "https://github.com/linyouxue/skill-repair-benchmark/blob/9e65a0042e8a10b653968a69ae4070df23bd6cc1/evaluation/results/SkillOpt-GPT52-31-EvidenceFix-20261018/runs/gpt52-31-skillopt-evidencefix-v2-20261017/methods/skillopt/pddl-airport-planning/method_result.json https://github.com/linyouxue/skill-repair-benchmark/blob/fdedc4277a67d460db5ef4cf4a82e47b91f3058a/evaluation/results/SkillOpt-GPT52-ControlledLocationSingle-R2L5-20261101/summaries/scorecard.csv", "block": ""}, {"group": "模型编辑受结构或操作规则约束", "name": "What Should a Skill Remember?", "d": "D3 · 结构/契约辅助定位", "e": "E2 · 受限局部编辑/规则修复", "v": "V4 · 多目标/预算感知筛选", "carrier": "受限区段或锚点", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "按包大小、代码比重和验收约束选择保留策略，重写时守住原文锚点，用效果和执行成本选定策略。", "link": "https://arxiv.org/html/2606.09421v3", "note": "D3 在此定位需要保护的结构；V4 选的是要冻结的策略，最终留出题另测。", "evidence": "", "block": ""}, {"group": "模型编辑受结构或操作规则约束", "name": "SkillScriptBench", "d": "D3 · 结构/契约辅助定位", "e": "E2 · 受限局部编辑/规则修复", "v": "不适用", "carrier": "受限区段或锚点", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "配套编辑器用语法树和调用关系找目标，只允许替换选中区段，提交前要求区段外文本和接口签名保持不变。", "link": "https://arxiv.org/html/2610.04008v2", "note": "写回门槛是静态边界、语法和接口签名。目标行为与旧功能的运行测试是基准评分，资料未将其用于在线选版。", "evidence": "", "block": ""}, {"group": "按规则产生修改，或选择已有替换项", "name": "DAAF", "d": "D4 · 假设证伪与反事实检验", "e": "E2 · 受限局部编辑/规则修复", "v": "V1 · 无门控或代理自检", "carrier": "确定性规则或替换项", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "离线用受控替换重放学习各部件的作用，部署时按这些证据选登记过的替换项，也可不动。", "link": "https://arxiv.org/html/2609.32498v1", "note": "D4 在离线学习阶段；V1 指部署时选完没有逐个重新实测，置信判据属于选动作。", "evidence": "", "block": ""}, {"group": "按规则产生修改，或选择已有替换项", "name": "Bayesian-Agent", "d": "未明确", "e": "E2 · 受限局部编辑/规则修复", "v": "不适用", "carrier": "确定性规则或替换项", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "汇总已经验证的历史结果，按后验可靠性触发预设的修补、压缩或退役，把已确认的失败经验送入上下文。", "link": "https://arxiv.org/html/2606.08348v2", "note": "统计后验没有对应的 D 主档；预设的后验阈值也不同于 V1–V4 的候选版验收。", "evidence": "", "block": ""}, {"group": "按规则产生修改，或选择已有替换项", "name": "SkillOps", "d": "D3 · 结构/契约辅助定位", "e": "E2 · 受限局部编辑/规则修复", "v": "未明确", "carrier": "确定性规则或替换项", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "比对库内条目和所引用资源，程序可从同源条目恢复缺失脚本，也可按规则合并或退役重复项。", "link": "https://arxiv.org/html/2605.13716", "note": "只取论文 V4 版确定性维护；未见统一的逐补丁选版门槛。这里的版本号与 V 维标签无关。", "evidence": "", "block": ""}, {"group": "按规则产生修改，或选择已有替换项", "name": "SkillDiff", "d": "D2 · 对比式归因", "e": "E2 · 受限局部编辑/规则修复", "v": "V1 · 无门控或代理自检", "carrier": "确定性规则或替换项", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "逐条对照原文与十份模型参照，十份都没提到的原句由程序加固定强调标记，然后直接使用。", "link": "https://arxiv.org/html/2611.25534#S4.SS1", "note": "新的参照由模型写，落到原 Skill 的变化按规则决定；后续任务分用于评价。", "evidence": "", "block": ""}, {"group": "研究人员准备参照修改", "name": "WildSkills", "d": "D0 · 人工指定或成功经验抽取", "e": "不适用", "v": "不适用", "carrier": "说明+脚本", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "研究人员指定真实缺陷、手工制作最小修补包，再在触发缺陷的任务上比较无包、原包和修补包。", "link": "https://arxiv.org/html/2610.18927#S3.SS3", "note": "气泡图案例涉及说明和模板；手工参照修改与三臂效果评测没有对应的自动演化、选版阶段。", "evidence": "", "block": ""}, {"group": "主要生成新指导、记忆或技能库", "name": "SkillTTA", "d": "D0 · 人工指定或成功经验抽取", "e": "E1 · 单线直接改写/生成", "v": "V1 · 无门控或代理自检", "carrier": "临时指导或记忆库", "run": "原 (D0,E1,V1) → 临时指导先导 (D0,E1,V1)；受控 GPT (D0,E1,V1)：改写现有 SKILL.md 并按登记顺序取首个合格记录，三主码相同但由临时指导变为持久包。Gold31 也有持久化适配。", "blurb": "按当前请求检索以往轨迹，合成一份临时指导，直接交给本次执行器。", "link": "https://arxiv.org/html/2605.16986v1", "note": "D0 指需求由当前请求给定；开发期可优化合成器，测试时无逐份指导的奖励选版。", "evidence": "https://github.com/linyouxue/skill-repair-benchmark/blob/9e65a0042e8a10b653968a69ae4070df23bd6cc1/evaluation/results/SkillTTA-GPT52-Gold31-Local30-20260924/README.md", "block": ""}, {"group": "主要生成新指导、记忆或技能库", "name": "SkillGen", "d": "D2 · 对比式归因", "e": "E1 · 单线直接改写/生成", "v": "V3 · 跨题/回归集防退步门控", "carrier": "说明+脚本", "run": "原 (D2,E1,V3) → 早期接入 (未明确,未明确,未明确)：保留早期复现身份，缺按同一口径核对的整题选版记录。", "blurb": "比较相似的成功与失败轨迹，每轮据此合成一个 Skill，在独立验证子集上比较救回和弄坏的例数。", "link": "https://arxiv.org/html/2605.10999v1", "note": "取净增益最高的版本，最终测试集另留；单份合成包允许附脚本。", "evidence": "../weekly_mechanism_update_20261216/方法分类与七项机制.csv", "block": ""}, {"group": "主要生成新指导、记忆或技能库", "name": "AutoSkill", "d": "D0 · 人工指定或成功经验抽取", "e": "E1 · 单线直接改写/生成", "v": "V1 · 无门控或代理自检", "carrier": "临时指导或记忆库", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "从用户反复提出的要求中抽取经验，模型检索旧条目后决定新建还是合并，供下次调用。", "link": "https://arxiv.org/html/2603.01145", "note": "把需求来源记为用户指定；库的检索与版本管理另计。", "evidence": "", "block": ""}, {"group": "主要生成新指导、记忆或技能库", "name": "SkillX", "d": "D0 · 人工指定或成功经验抽取", "e": "E1 · 单线直接改写/生成", "v": "不适用", "carrier": "临时指导或记忆库", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "从成功执行抽取计划、子流程和工具操作，整理入库前检查可复用性及工具名和参数是否合法。", "link": "https://arxiv.org/html/2604.04804", "note": "主码取从轨迹建库，后续还有探索扩库；工具模式过滤是硬检查，未套进任务分门槛。", "evidence": "", "block": ""}, {"group": "主要生成新指导、记忆或技能库", "name": "Voyager", "d": "D0 · 人工指定或成功经验抽取", "e": "E1 · 单线直接改写/生成", "v": "V1 · 无门控或代理自检", "carrier": "临时指导或记忆库", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "把达成探索目标的动作程序收入技能库，程序是否完成目标由读取游戏状态的模型评审判断。", "link": "https://voyager.minedojo.org/", "note": "入库的是可执行代码；运行错误会触发重写，课程决定下一个技能需求。", "evidence": "", "block": ""}, {"group": "主要生成新指导、记忆或技能库", "name": "Reflexion", "d": "D1 · 单轨迹反思", "e": "E1 · 单线直接改写/生成", "v": "V1 · 无门控或代理自检", "carrier": "临时指导或记忆库", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "行动失败后，反思器从该次轨迹提炼一条文字经验，直接放进下次执行的记忆。", "link": "https://arxiv.org/html/2303.11366", "note": "实测奖励或测试可以让任务停止；V 在这里专指新反思是否入记忆。", "evidence": "", "block": ""}, {"group": "主要生成新指导、记忆或技能库", "name": "SkillCenter", "d": "不适用", "e": "E1 · 单线直接改写/生成", "v": "V1 · 无门控或代理自检", "carrier": "临时指导或记忆库", "run": "所据材料未列可逐阶段对齐的组内实跑。", "blurb": "模型从可追溯来源提取成套步骤，连同出处收入技能库，用模型评审筛材料并评估质量。", "link": "https://arxiv.org/html/2607.07676", "note": "起点是来源文档，缺陷诊断不适用；模型质量分和来源追踪不提供端到端任务验收。", "evidence": "", "block": ""}]</script>
+<script>
+const records = JSON.parse(document.getElementById('records').textContent);
+const fg = document.getElementById('fg');
+const fd = document.getElementById('fd');
+const fe = document.getElementById('fe');
+const fv = document.getElementById('fv');
+const q = document.getElementById('q');
+const tb = document.getElementById('tb');
+const cnt = document.getElementById('cnt');
+
+function fillSelect(sel, key) {
+  const map = new Map();
+  for (const r of records) map.set(r[key], (map.get(r[key]) || 0) + 1);
+  [...map.entries()].sort((a,b) => b[1] - a[1]).forEach(([val, n]) => {
+    const o = document.createElement('option');
+    o.value = val;
+    o.textContent = val + ' (' + n + ')';
+    sel.appendChild(o);
+  });
+}
+fillSelect(fg, 'group');
+fillSelect(fd, 'd');
+fillSelect(fe, 'e');
+fillSelect(fv, 'v');
+
+function esc(s) {
+  return (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+function render() {
+  const kw = q.value.trim().toLowerCase();
+  const list = records.filter(r => {
+    if (fg.value && r.group !== fg.value) return false;
+    if (fd.value && r.d !== fd.value) return false;
+    if (fe.value && r.e !== fe.value) return false;
+    if (fv.value && r.v !== fv.value) return false;
+    if (kw) {
+      const hay = [r.name, r.group, r.d, r.e, r.v, r.carrier, r.blurb, r.note, r.run].join(' ').toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+  cnt.textContent = '当前显示 ' + list.length + ' / ' + records.length + ' 篇';
+  tb.innerHTML = list.map(r => `
+    <tr>
+      <td>
+        ${r.link ? `<a class="paper-link" href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.name)}</a>` : `<strong>${esc(r.name)}</strong>`}
+      </td>
+      <td>
+        <span class="pill pill-g">${esc(r.group)}</span><br>
+        <small style="color:#64748b">载体：${esc(r.carrier)}</small>
+      </td>
+      <td>
+        <span class="pill pill-d">${esc(r.d)}</span><br>
+        <span class="pill pill-e">${esc(r.e)}</span><br>
+        <span class="pill pill-v">${esc(r.v)}</span>
+      </td>
+      <td>
+        <div>${esc(r.blurb)}</div>
+        ${r.note ? `<div style="font-size:12.5px;color:#64748b;margin-top:3px">判定备注：${esc(r.note)}</div>` : ''}
+        ${r.run ? `<div class="run-note">组内实跑对照：${esc(r.run)}</div>` : ''}
+      </td>
+    </tr>
+  `).join('');
+}
+
+[fg, fd, fe, fv].forEach(el => el.addEventListener('change', render));
+q.addEventListener('input', render);
+document.getElementById('reset').addEventListener('click', () => {
+  q.value = ''; fg.value = ''; fd.value = ''; fe.value = ''; fv.value = '';
+  render();
+});
+render();
+</script>
+</body>
+</html>

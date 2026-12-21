@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill 修复研究 · 资料汇总</title>
+<meta name="description" content="Skill 修复研究的公开资料目录，收录组会成功归因、52 篇方法分类、机制案例、Related Work 与早期实验总览。">
+<style>
+:root{color-scheme:light;--ink:#182e33;--sub:#496065;--line:#cbdbd8;--accent:#005f55;--paper:#f6f9f7;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent)}a:focus-visible{outline:3px solid #c56528;outline-offset:4px}main,.top,footer{width:min(1080px,calc(100% - 3rem));margin:auto}
+header{border-bottom:1px solid var(--line);background:white}.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}.brand{font-weight:750;color:var(--ink);text-decoration:none}.top nav{display:flex;gap:1.3rem}.top nav a{font-size:.9rem;color:var(--sub);text-underline-offset:.3em}
+.hero{padding:clamp(2.5rem,6vw,4.75rem) 0 2.4rem}.hero h1{font:700 clamp(2.5rem,5.3vw,4.35rem)/1.16 var(--serif);margin:0;letter-spacing:-.055em}.hero p{color:var(--sub);margin:1rem 0 0;font-size:1.06rem}.section-head{margin:0 0 1rem;display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}.section-head h2{font-size:1.22rem;margin:0}.section-head time{color:var(--sub);font-size:.9rem;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card,.archive-link{color:var(--ink);text-decoration:none;transition:background .15s,border-color .15s}.card{border:1px solid var(--line);border-top:4px solid #23736a;background:#fff;padding:1.25rem 1.35rem;display:flex;flex-direction:column;min-height:16rem;border-radius:4px}.card:hover,.archive-link:hover{border-color:#44847b;background:#ecf5f1}.card h3,.archive-link h3{font:700 1.5rem/1.4 var(--serif);margin:0}.card p,.archive-link p{color:var(--sub);margin:.75rem 0;font-size:1rem}.meta{font-size:.9rem;color:#385d56;margin:auto 0 1rem;padding-top:1rem}.open{color:var(--accent);font-size:.94rem;font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+.archive{margin:2.75rem 0 3rem}.archive-list{border-top:1px solid var(--line)}.archive-link{display:grid;grid-template-columns:minmax(12rem,.8fr) 1.55fr auto;gap:1.2rem;align-items:center;padding:1.2rem .3rem;border-bottom:1px solid var(--line)}.archive-link h3{font-size:1.17rem}.archive-link p{margin:0}.archive-link .open{white-space:nowrap}footer{border-top:1px solid var(--line);color:var(--sub);padding:1rem 0 2rem;font-size:.9rem}footer a{text-underline-offset:.22em}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.card{min-height:0}.card .meta{padding-top:0;margin:0 0 .6rem}.archive-link{grid-template-columns:1fr;gap:.3rem}.hero{padding:2.1rem 0 1.8rem}.archive{margin:2rem 0}.top{flex-wrap:wrap;padding:.7rem 0;gap:.2rem 1rem}.top nav{gap:1rem}main,.top,footer{width:min(100% - 2rem,1080px)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body><header><div class="top"><a class="brand" href="./">Skill 修复研究</a><nav aria-label="目录"><a href="#meeting">组会资料</a><a href="#archive">文献与实验</a></nav></div></header>
+<main><div class="hero"><h1>研究资料汇总</h1><p>从一次任务为什么成功，到修复方法如何工作，按问题查找组会与实验资料。</p></div>
+<section id="meeting" aria-labelledby="mt"><div class="section-head"><h2 id="mt">组会资料</h2><time datetime="2026-12-19">2026 年 12 月 19 日</time></div>
+<div class="grid">
+<a class="card" href="success-paths.html"><h3>任务为什么成功？</h3><p>按任务或方法查执行记录，区分原包直接成功、采用修改、绕开修改和原包重跑成功。</p><span class="meta">416 条满分记录 · 可切换归因口径</span><span class="open">查看成功归因</span></a>
+<a class="card" href="skill-methods.html"><h3>52 篇方法怎么分？</h3><p>先看谁决定修改内容，再看每篇工作怎样找错、怎样改、怎样决定保留哪一版。</p><span class="meta">5 个一级分组 · D × E × V</span><span class="open">查看分类与依据</span></a>
+<a class="card" href="case-studies.html"><h3>同样满分，过程一样吗？</h3><p>跟着执行器找财报脚本、写机场计划、选回流焊传感器，对比不同方法在哪一步起了作用。</p><span class="meta">3 个案例 · 跨方法对照</span><span class="open">阅读典型案例</span></a>
+</div></section>
+<section class="archive" id="archive" aria-labelledby="ar"><div class="section-head"><h2 id="ar">文献与实验</h2></div><div class="archive-list">
+<a class="archive-link" href="../related-work/"><h3 lang="en">Related Work</h3><p>中英双语文献导读，包含论文原文、方法图解和开源实现情况。</p><span class="open">打开文献导读</span></a>
+<a class="archive-link" href="../"><h3>早期实验总览</h3><p>最早的 Skill 修复实测站，按 87 道任务查询方法对照、人工 Gold、评测口径和原始证据。</p><span class="open">打开实验总览</span></a>
+</div></section></main>
+</body></html>
