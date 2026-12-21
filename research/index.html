@@ -1,27 +1,825 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skill 修复研究 · 资料汇总</title>
-<meta name="description" content="Skill 修复研究的公开资料目录，收录组会成功归因、52 篇方法分类、机制案例、Related Work 与早期实验总览。">
-<style>
-:root{color-scheme:light;--ink:#182e33;--sub:#496065;--line:#cbdbd8;--accent:#005f55;--paper:#f6f9f7;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent)}a:focus-visible{outline:3px solid #c56528;outline-offset:4px}main,.top,footer{width:min(1080px,calc(100% - 3rem));margin:auto}
-header{border-bottom:1px solid var(--line);background:white}.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}.brand{font-weight:750;color:var(--ink);text-decoration:none}.top nav{display:flex;gap:1.3rem}.top nav a{font-size:.9rem;color:var(--sub);text-underline-offset:.3em}
-.hero{padding:clamp(2.5rem,6vw,4.75rem) 0 2.4rem}.hero h1{font:700 clamp(2.5rem,5.3vw,4.35rem)/1.16 var(--serif);margin:0;letter-spacing:-.055em}.hero p{color:var(--sub);margin:1rem 0 0;font-size:1.06rem}.section-head{margin:0 0 1rem;display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}.section-head h2{font-size:1.22rem;margin:0}.section-head time{color:var(--sub);font-size:.9rem;font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card,.archive-link{color:var(--ink);text-decoration:none;transition:background .15s,border-color .15s}.card{border:1px solid var(--line);border-top:4px solid #23736a;background:#fff;padding:1.25rem 1.35rem;display:flex;flex-direction:column;min-height:16rem;border-radius:4px}.card:hover,.archive-link:hover{border-color:#44847b;background:#ecf5f1}.card h3,.archive-link h3{font:700 1.5rem/1.4 var(--serif);margin:0}.card p,.archive-link p{color:var(--sub);margin:.75rem 0;font-size:1rem}.meta{font-size:.9rem;color:#385d56;margin:auto 0 1rem;padding-top:1rem}.open{color:var(--accent);font-size:.94rem;font-weight:700;text-decoration:underline;text-underline-offset:.25em}
-.archive{margin:2.75rem 0 3rem}.archive-list{border-top:1px solid var(--line)}.archive-link{display:grid;grid-template-columns:minmax(12rem,.8fr) 1.55fr auto;gap:1.2rem;align-items:center;padding:1.2rem .3rem;border-bottom:1px solid var(--line)}.archive-link h3{font-size:1.17rem}.archive-link p{margin:0}.archive-link .open{white-space:nowrap}footer{border-top:1px solid var(--line);color:var(--sub);padding:1rem 0 2rem;font-size:.9rem}footer a{text-underline-offset:.22em}
-@media(max-width:750px){.grid{grid-template-columns:1fr}.card{min-height:0}.card .meta{padding-top:0;margin:0 0 .6rem}.archive-link{grid-template-columns:1fr;gap:.3rem}.hero{padding:2.1rem 0 1.8rem}.archive{margin:2rem 0}.top{flex-wrap:wrap;padding:.7rem 0;gap:.2rem 1rem}.top nav{gap:1rem}main,.top,footer{width:min(100% - 2rem,1080px)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style></head>
-<body><header><div class="top"><a class="brand" href="./">Skill 修复研究</a><nav aria-label="目录"><a href="#meeting">组会资料</a><a href="#archive">文献与实验</a></nav></div></header>
-<main><div class="hero"><h1>研究资料汇总</h1><p>从一次任务为什么成功，到修复方法如何工作，按问题查找组会与实验资料。</p></div>
-<section id="meeting" aria-labelledby="mt"><div class="section-head"><h2 id="mt">组会资料</h2><time datetime="2026-12-19">2026 年 12 月 19 日</time></div>
-<div class="grid">
-<a class="card" href="success-paths.html"><h3>任务为什么成功？</h3><p>按任务或方法查执行记录，区分原包直接成功、采用修改、绕开修改和原包重跑成功。</p><span class="meta">416 条满分记录 · 可切换归因口径</span><span class="open">查看成功归因</span></a>
-<a class="card" href="skill-methods.html"><h3>52 篇方法怎么分？</h3><p>先看谁决定修改内容，再看每篇工作怎样找错、怎样改、怎样决定保留哪一版。</p><span class="meta">5 个一级分组 · D × E × V</span><span class="open">查看分类与依据</span></a>
-<a class="card" href="case-studies.html"><h3>同样满分，过程一样吗？</h3><p>跟着执行器找财报脚本、写机场计划、选回流焊传感器，对比不同方法在哪一步起了作用。</p><span class="meta">3 个案例 · 跨方法对照</span><span class="open">阅读典型案例</span></a>
-</div></section>
-<section class="archive" id="archive" aria-labelledby="ar"><div class="section-head"><h2 id="ar">文献与实验</h2></div><div class="archive-list">
-<a class="archive-link" href="../related-work/"><h3 lang="en">Related Work</h3><p>中英双语文献导读，包含论文原文、方法图解和开源实现情况。</p><span class="open">打开文献导读</span></a>
-<a class="archive-link" href="../"><h3>早期实验总览</h3><p>最早的 Skill 修复实测站，按 87 道任务查询方法对照、人工 Gold、评测口径和原始证据。</p><span class="open">打开实验总览</span></a>
-</div></section></main>
-</body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillDiagBench · Skill 修复研究资料中心</title>
+  <meta name="description" content="SkillDiagBench 自动化 Skill 修复研究公开资料中心，汇集组会成功归因、52 篇方法分类、典型机制案例、Related Work 双语导读与 87 题早期实测总览。">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --indigo-border: rgba(79, 70, 229, 0.22);
+
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --teal-border: rgba(13, 148, 136, 0.24);
+
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: rgba(217, 119, 6, 0.24);
+
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+
+      --slate-accent: #334155;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --shadow-hover: 0 12px 32px -8px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(79, 70, 229, 0.07), transparent 60%),
+        radial-gradient(ellipse 70% 45% at 88% -5%, rgba(13, 148, 136, 0.07), transparent 55%);
+      background-repeat: no-repeat;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--indigo);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+
+    /* Sticky Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 250, 252, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4f46e5 0%, #0d9488 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-sep {
+      color: #cbd5e1;
+      font-weight: 400;
+    }
+
+    .brand-sub {
+      color: var(--ink-secondary);
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-links a {
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-links a.nav-pill {
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      font-weight: 600;
+    }
+
+    .nav-links a.nav-pill:hover {
+      background: #e0e7ff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(3.2rem, 6.5vw, 5rem) 0 2.6rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+    }
+
+    .hero h1 {
+      margin: 1.15rem 0 0;
+      font-size: clamp(2.1rem, 4.2vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      margin: 1rem 0 0;
+      max-width: 680px;
+      font-size: 1.05rem;
+      line-height: 1.72;
+      color: var(--ink-secondary);
+    }
+
+    /* Metrics Strip */
+    .metrics {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .metric-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .metric-val {
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Section Headers */
+    section {
+      padding: 1.5rem 0 2.2rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--indigo);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .section-meta {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Featured 3-Column Bento Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.55rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--card-accent, var(--indigo));
+      opacity: 0.85;
+      transition: opacity 0.2s ease, height 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--card-border, var(--indigo-border));
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+      height: 4px;
+    }
+
+    .card-indigo {
+      --card-accent: var(--indigo);
+      --card-soft: var(--indigo-soft);
+      --card-border: var(--indigo-border);
+    }
+
+    .card-teal {
+      --card-accent: var(--teal);
+      --card-soft: var(--teal-soft);
+      --card-border: var(--teal-border);
+    }
+
+    .card-amber {
+      --card-accent: var(--amber);
+      --card-soft: var(--amber-soft);
+      --card-border: var(--amber-border);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.15rem;
+    }
+
+    .icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--card-soft);
+      color: var(--card-accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-num {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .feature-card h3 {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 750;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .feature-card .subtitle {
+      margin: 0.35rem 0 0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--card-accent);
+    }
+
+    .feature-card p {
+      margin: 0.85rem 0 1.25rem;
+      font-size: 0.93rem;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+      flex-grow: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 650;
+      color: var(--card-accent);
+    }
+
+    .arrow {
+      display: inline-flex;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .feature-card:hover .arrow,
+    .archive-card:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* Archive 2-Column Section */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .archive-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.55rem 1.65rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease;
+    }
+
+    .archive-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(37, 99, 235, 0.26);
+    }
+
+    .archive-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .archive-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .archive-icon.dark {
+      background: #f1f5f9;
+      color: var(--slate-accent);
+    }
+
+    .archive-title-wrap h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 750;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .archive-title-wrap .archive-badge {
+      display: inline-block;
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .archive-card p {
+      margin: 0.95rem 0 1.2rem;
+      font-size: 0.93rem;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+    }
+
+    .archive-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .archive-footer .tags {
+      margin: 0;
+    }
+
+    .archive-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      font-weight: 650;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      padding: 1.6rem 0 2.8rem;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--ink-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--indigo);
+    }
+
+    @media (max-width: 960px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .archive-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 1.5rem);
+      }
+      .brand-sep,
+      .brand-sub {
+        display: none;
+      }
+      .nav-links a {
+        padding: 0.38rem 0.58rem;
+        font-size: 0.83rem;
+      }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+      .archive-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <span>SkillDiagBench</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">研究资料中心</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#meeting">组会专题</a>
+        <a href="#archive">文献与主站</a>
+        <a class="nav-pill" href="../">87 题实测主站 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="站点简介">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>自动化 Skill 修复机制与实证评测</span>
+      </div>
+      <h1>Skill 修复研究资料中心</h1>
+      <p class="hero-desc">
+        围绕“一次满分究竟是不是修改生效”展开逐题因果归因，串联 52 篇代表方法的三维机制分类、跨方法典型反例，以及完整的双语文献导读与 87 题实测证据库。
+      </p>
+
+      <div class="metrics" aria-label="核心数据概览">
+        <div class="metric-card">
+          <span class="metric-val">416</span>
+          <span class="metric-label">逐题核对的满分执行记录</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-val">52 篇</span>
+          <span class="metric-label">Skill 修复方法机制分类</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-val">3 个</span>
+          <span class="metric-label">跨方法深拆典型反例</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-val">87 题</span>
+          <span class="metric-label">原始实测任务与人工 Gold</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="meeting" aria-labelledby="meeting-title">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Core Analysis · 组会核心专题</div>
+          <h2 id="meeting-title">成功归因、方法分类与典型案例</h2>
+        </div>
+        <span class="section-meta">更新于 2026-12-19</span>
+      </div>
+
+      <div class="cards-grid">
+        <a class="feature-card card-indigo" href="success-paths.html">
+          <div class="card-top">
+            <span class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </span>
+            <span class="step-num">01 / ATTRIBUTION</span>
+          </div>
+          <h3>任务为什么成功？</h3>
+          <div class="subtitle">各方法四类成功路径逐题核对</div>
+          <p>按任务或方法检索全部 416 条满分记录，区分原包直接成功、采用修改、绕开修改与原包重跑成功，支持查看每一条逐题判定依据。</p>
+          <div class="tags">
+            <span class="tag">416 条满分</span>
+            <span class="tag">四类归因路径</span>
+            <span class="tag">控制 + 整题</span>
+          </div>
+          <div class="card-cta">
+            <span>查看成功归因总表</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="feature-card card-teal" href="skill-methods.html">
+          <div class="card-top">
+            <span class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </span>
+            <span class="step-num">02 / TAXONOMY</span>
+          </div>
+          <h3>52 篇方法怎么分？</h3>
+          <div class="subtitle">两级分类体系与 D × E × V 坐标</div>
+          <p>先按“谁决定修改内容”划分 5 个一级分组，再沿诊断（D）、演化（E）、门控（V）三个维度拆解每篇工作的核心机制与空白前沿。</p>
+          <div class="tags">
+            <span class="tag">52 篇文献</span>
+            <span class="tag">一级 5 分组</span>
+            <span class="tag">D × E × V</span>
+          </div>
+          <div class="card-cta">
+            <span>浏览分类结果与依据</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="feature-card card-amber" href="case-studies.html">
+          <div class="card-top">
+            <span class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+            </span>
+            <span class="step-num">03 / MECHANISMS</span>
+          </div>
+          <h3>同样满分，过程一样吗？</h3>
+          <div class="subtitle">三道典型题的跨方法机制拆解</div>
+          <p>深入财报、机场规划、回流焊三道代表题，将补丁内容、执行器行为与离线反例逐一对照，揭示代理自检失效与门控退化问题。</p>
+          <div class="tags">
+            <span class="tag">财报 · 绕开/重跑</span>
+            <span class="tag">机场 · 假自检</span>
+            <span class="tag">回流焊 · 错规则</span>
+          </div>
+          <div class="card-cta">
+            <span>阅读典型案例对比</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="archive" aria-labelledby="archive-title">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Foundation · 文献导读与基础证据</div>
+          <h2 id="archive-title">Related Work 与早期实测大站</h2>
+        </div>
+        <span class="section-meta">完整背景与原始数据</span>
+      </div>
+
+      <div class="archive-grid">
+        <a class="archive-card" href="../related-work/">
+          <div>
+            <div class="archive-header">
+              <span class="archive-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </span>
+              <div class="archive-title-wrap">
+                <h3 lang="en">Related Work · 双语文献导读</h3>
+                <span class="archive-badge">SkillDiagBench Literature Guide</span>
+              </div>
+            </div>
+            <p>系统整理自动化 Skill 修复、Agent 记忆与提示演化方向的代表论文，提供中英双语精读、原论文机制图解与开源代码对照。</p>
+          </div>
+          <div class="archive-footer">
+            <div class="tags">
+              <span class="tag">中英双语</span>
+              <span class="tag">论文图解</span>
+              <span class="tag">开源状态</span>
+            </div>
+            <span class="archive-cta">打开文献导读 <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="archive-card" href="../">
+          <div>
+            <div class="archive-header">
+              <span class="archive-icon dark" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                </svg>
+              </span>
+              <div class="archive-title-wrap">
+                <h3>早期实验总览（87 题实测大站）</h3>
+                <span class="archive-badge">2026.09.28 固定基线 · 全量证据入口</span>
+              </div>
+            </div>
+            <p>最早搭建的 Skill 修复实测分析站，支持按 87 道任务逐题查阅原文、31 题人工 Gold、模型骨干对比、评测口径与 305 条原始执行记录。</p>
+          </div>
+          <div class="archive-footer">
+            <div class="tags">
+              <span class="tag">87 题全库</span>
+              <span class="tag">31 题 Gold</span>
+              <span class="tag">305 条记录</span>
+            </div>
+            <span class="archive-cta">进入实测主站 <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>SkillDiagBench · 自动化 Skill 修复实证研究公开门户</span>
+      <div class="footer-links">
+        <a href="success-paths.html">成功归因</a>
+        <a href="skill-methods.html">52 篇分类</a>
+        <a href="case-studies.html">典型案例</a>
+        <a href="../related-work/">Related Work</a>
+        <a href="../">87 题主站</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
